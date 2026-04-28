@@ -1,0 +1,10 @@
+{
+  "title": "Demographic Survey",
+  "description": "Standard demographic questionnaire collecting age, gender, education, occupation, and native language. Suitable as an introductory module in most studies.",
+  "type": "SURVEY",
+  "framework": null,
+  "config_file": "survey.json",
+  "license": "CC0-1.0",
+  "author": "University of Gothenburg (Department of Psychology)",
+  "tags": ["demographics", "background", "standard"]
+}
