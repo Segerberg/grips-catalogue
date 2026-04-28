@@ -1,0 +1,194 @@
+{
+  "title": "Background Information",
+  "description": "Please answer the following questions about yourself. All information is handled confidentially.",
+  "showProgressBar": "top",
+  "progressBarType": "questions",
+  "showQuestionNumbers": "off",
+  "pages": [
+    {
+      "name": "page_demographics",
+      "title": "About You",
+      "elements": [
+        {
+          "type": "text",
+          "name": "age",
+          "title": "What is your age?",
+          "description": "Please enter your age in years.",
+          "isRequired": true,
+          "inputType": "number",
+          "min": 16,
+          "max": 100,
+          "validators": [
+            {
+              "type": "numeric",
+              "minValue": 16,
+              "maxValue": 100,
+              "text": "Please enter a valid age between 16 and 100."
+            }
+          ]
+        },
+        {
+          "type": "radiogroup",
+          "name": "gender",
+          "title": "What is your gender?",
+          "isRequired": true,
+          "choices": [
+            { "value": "woman",           "text": "Woman" },
+            { "value": "man",             "text": "Man" },
+            { "value": "non_binary",      "text": "Non-binary / gender diverse" },
+            { "value": "self_describe",   "text": "Prefer to self-describe" },
+            { "value": "prefer_not",      "text": "Prefer not to say" }
+          ]
+        },
+        {
+          "type": "text",
+          "name": "gender_self_describe",
+          "title": "Please describe your gender:",
+          "visibleIf": "{gender} = 'self_describe'",
+          "isRequired": true
+        },
+        {
+          "type": "dropdown",
+          "name": "country",
+          "title": "In which country do you currently live?",
+          "isRequired": true,
+          "choicesByUrl": {
+            "url": "https://restcountries.com/v3.1/all?fields=name",
+            "valueName": "name.common",
+            "titleName": "name.common"
+          },
+          "placeholder": "Select a country…"
+        }
+      ]
+    },
+    {
+      "name": "page_education",
+      "title": "Education & Occupation",
+      "elements": [
+        {
+          "type": "radiogroup",
+          "name": "education",
+          "title": "What is the highest level of education you have completed?",
+          "isRequired": true,
+          "choices": [
+            { "value": "less_than_secondary",  "text": "Less than secondary school" },
+            { "value": "secondary",            "text": "Secondary school / gymnasium" },
+            { "value": "vocational",           "text": "Vocational / trade qualification" },
+            { "value": "bachelor",             "text": "Bachelor's degree" },
+            { "value": "master",               "text": "Master's degree" },
+            { "value": "doctoral",             "text": "Doctoral degree (PhD or equivalent)" },
+            { "value": "other",                "text": "Other" }
+          ]
+        },
+        {
+          "type": "text",
+          "name": "education_other",
+          "title": "Please specify your education:",
+          "visibleIf": "{education} = 'other'",
+          "isRequired": true
+        },
+        {
+          "type": "radiogroup",
+          "name": "occupation",
+          "title": "Which of the following best describes your current occupation?",
+          "isRequired": true,
+          "choices": [
+            { "value": "student",         "text": "Student" },
+            { "value": "employed_full",   "text": "Employed full-time" },
+            { "value": "employed_part",   "text": "Employed part-time" },
+            { "value": "self_employed",   "text": "Self-employed" },
+            { "value": "unemployed",      "text": "Unemployed / seeking work" },
+            { "value": "retired",         "text": "Retired" },
+            { "value": "other",           "text": "Other" }
+          ]
+        },
+        {
+          "type": "text",
+          "name": "occupation_other",
+          "title": "Please describe your occupation:",
+          "visibleIf": "{occupation} = 'other'",
+          "isRequired": true
+        }
+      ]
+    },
+    {
+      "name": "page_language",
+      "title": "Language Background",
+      "elements": [
+        {
+          "type": "tagbox",
+          "name": "native_languages",
+          "title": "What is your native language (mother tongue)?",
+          "description": "You may select more than one if you were raised bilingually.",
+          "isRequired": true,
+          "choices": [
+            "Arabic", "Bengali", "Chinese (Mandarin)", "Chinese (Cantonese)",
+            "Danish", "Dutch", "English", "Finnish", "French",
+            "German", "Greek", "Hindi", "Indonesian", "Italian",
+            "Japanese", "Korean", "Norwegian", "Persian / Farsi",
+            "Polish", "Portuguese", "Russian", "Spanish", "Swahili",
+            "Swedish", "Thai", "Turkish", "Ukrainian", "Urdu",
+            "Vietnamese", "Other"
+          ],
+          "showOtherItem": true,
+          "otherText": "Other (please specify)"
+        },
+        {
+          "type": "radiogroup",
+          "name": "english_proficiency",
+          "title": "How would you rate your English proficiency?",
+          "isRequired": true,
+          "choices": [
+            { "value": "native",       "text": "Native / near-native" },
+            { "value": "advanced",     "text": "Advanced (C1–C2)" },
+            { "value": "intermediate", "text": "Intermediate (B1–B2)" },
+            { "value": "basic",        "text": "Basic (A1–A2)" },
+            { "value": "none",         "text": "None" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "page_vision",
+      "title": "Vision & Device",
+      "elements": [
+        {
+          "type": "radiogroup",
+          "name": "colour_vision",
+          "title": "Do you have normal colour vision?",
+          "isRequired": true,
+          "choices": [
+            { "value": "yes",      "text": "Yes" },
+            { "value": "corrected","text": "Yes, with glasses or contact lenses" },
+            { "value": "no",       "text": "No (e.g. colour blindness)" },
+            { "value": "unsure",   "text": "Unsure" }
+          ]
+        },
+        {
+          "type": "radiogroup",
+          "name": "device_type",
+          "title": "What type of device are you using to complete this study?",
+          "isRequired": true,
+          "choices": [
+            { "value": "desktop",  "text": "Desktop or laptop computer" },
+            { "value": "tablet",   "text": "Tablet" },
+            { "value": "phone",    "text": "Mobile phone" }
+          ]
+        },
+        {
+          "type": "radiogroup",
+          "name": "handedness",
+          "title": "Are you right-handed or left-handed?",
+          "isRequired": true,
+          "choices": [
+            { "value": "right",  "text": "Right-handed" },
+            { "value": "left",   "text": "Left-handed" },
+            { "value": "both",   "text": "Ambidextrous" }
+          ]
+        }
+      ]
+    }
+  ],
+  "completedHtml": "<p>Thank you for completing the background questionnaire.</p>",
+  "locale": "en"
+}
